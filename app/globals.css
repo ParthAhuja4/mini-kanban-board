@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --shadow-premium: 0 36px 90px -48px rgba(0, 0, 0, 0.95);
+  --shadow-card:
+    0 20px 50px -32px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 14px 24px -22px rgba(255, 255, 255, 0.45);
+}
+
+:root {
+  color-scheme: dark;
+  --page-background:
+    radial-gradient(circle at top, rgba(96, 165, 250, 0.14), transparent 34%),
+    radial-gradient(circle at 20% 0%, rgba(244, 114, 182, 0.08), transparent 24%),
+    radial-gradient(circle at 82% 18%, rgba(45, 212, 191, 0.08), transparent 22%),
+    linear-gradient(180deg, #05070a 0%, #090b10 35%, #040507 100%);
+  --page-noise:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: #0a0a0a;
+}
+
+body {
+  margin: 0;
+  background-image: var(--page-background);
+  color: #fafafa;
+  font-family: Inter, Geist, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  isolation: isolate;
+  position: relative;
+}
+
+body::before,
+body::after {
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: fixed;
+}
+
+body::before {
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.08), transparent 28%);
+  opacity: 0.65;
+  z-index: -2;
+}
+
+body::after {
+  background-image: var(--page-noise);
+  background-position: 0 0, 0 0;
+  background-size: 20px 20px;
+  mask-image: linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent 85%);
+  opacity: 0.08;
+  z-index: -1;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+@layer components {
+  .surface-panel {
+    @apply relative overflow-hidden rounded-[32px] border border-white/10 bg-white/[0.04] backdrop-blur-xl;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.02),
+      0 40px 120px -52px rgba(0, 0, 0, 0.98);
+  }
+
+  .surface-panel::before {
+    content: "";
+    @apply pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent;
+  }
+
+  .column-shell {
+    @apply relative overflow-hidden rounded-2xl bg-white/[0.05] ring-1 ring-inset ring-white/10 backdrop-blur-md transition duration-300;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 24px 60px -42px rgba(0, 0, 0, 0.9);
+  }
+
+  .column-shell::before {
+    content: "";
+    @apply pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white/[0.05] to-transparent;
+  }
+
+  .card-shell {
+    @apply relative overflow-hidden rounded-2xl border border-white/10 bg-neutral-900/80 transition duration-200;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-shell::before {
+    content: "";
+    @apply pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white/[0.08] to-transparent;
+  }
+
+  .field-input-dark {
+    @apply w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-neutral-50 outline-none transition placeholder:text-neutral-500 focus:border-white/20 focus:bg-white/[0.06] focus:ring-4 focus:ring-white/5;
+  }
+
+  .modal-panel {
+    @apply relative overflow-hidden rounded-[28px] border border-white/10 bg-neutral-950/90 backdrop-blur-2xl;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.04),
+      0 48px 120px -44px rgba(0, 0, 0, 0.98),
+      0 0 40px rgba(59, 130, 246, 0.12);
+  }
+
+  .modal-panel::before {
+    content: "";
+    @apply pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent;
+  }
+}
